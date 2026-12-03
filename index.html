@@ -117,6 +117,11 @@ var EX = [
   how:['Встаньте спиной к стене, пятки в 20–30 см от неё.','Согните руки, локти прижмите к стене на уровне чуть ниже плеч.','Давите локтями в стену и отталкивайте корпус вперёд, сводя лопатки. Медленно вернитесь.'],
   avoid:'Не поднимайте плечи к ушам. Голову не запрокидывайте.',
   levels:['Ноги близко к стене','Ноги дальше от стены','Пауза 3 секунды в верхней точке']},
+ {id:'bandrow', name:'Тяга ленты к поясу', target:'10–12 повторов', kind:'reps',
+  why:'Спина и лопатки держат осанку и разгружают поясницу. С лентой тяга работает без железа и без осевой нагрузки на позвоночник.',
+  how:['Сядьте на край стула, спина прямая, стопы на ширине таза.','Проденьте ленту под стопы и возьмите концы в руки, ладони друг к другу.','Тяните руки к поясу, отводя локти назад и сводя лопатки. Медленно верните руки вперёд.'],
+  avoid:'Не наклоняйте корпус назад и не поднимайте плечи к ушам. Если тянет поясницу — уменьшите натяжение.',
+  levels:['Сидя, лента под стопами, лёгкое натяжение','Лента короче — натяжение сильнее','Пауза 2 секунды, когда локти у пояса','Обратно медленно, 3 секунды']},
  {id:'bridge', name:'Ягодичный мост на кровати', target:'10–12 повторов', kind:'reps',
   why:'Ягодицы и задняя поверхность бедра. Разгружает поясницу, которая устаёт от работы стоя.',
   how:['Лягте на спину на кровать, согните колени, стопы стоят на матрасе.','Руки вдоль тела. На выдохе поднимите таз, сжав ягодицы.','Задержитесь на 2 секунды и медленно опуститесь.'],
@@ -127,6 +132,11 @@ var EX = [
   how:['Встаньте прямо, локти согнуты у корпуса, кисти на уровне плеч — буква W.','Поднимите руки вверх и чуть в стороны — буква Y, сводя лопатки.','Медленно вернитесь в W.'],
   avoid:'Не прогибайтесь в пояснице, живот слегка подтянут.',
   levels:['Без веса','С бутылками воды 0,5 л','С бутылками воды 1 л']},
+ {id:'bandfly', name:'Разведение ленты перед грудью', target:'10–15 повторов', kind:'reps',
+  why:'Верх спины и плечи. Раскрывает грудную клетку и снимает сутулость от стола и телефона.',
+  how:['Встаньте прямо, лента в обеих руках перед грудью, локти чуть согнуты.','Разведите руки в стороны, растягивая ленту, и сведите лопатки.','Медленно верните руки вперёд, не давая ленте провиснуть.'],
+  avoid:'Не прогибайтесь в пояснице и не поднимайте плечи. Дышите ровно, без задержки.',
+  levels:['Развести руки на ширину плеч','Развести шире, лопатки свести сильнее','Пауза 2 секунды в крайней точке','Обратно медленно, 3 секунды']},
  {id:'calf', name:'Подъёмы на носки', target:'15 повторов', kind:'reps', sets:2,
   why:'Икры — «второе сердце»: помогают крови возвращаться от ног. Полезно, если весь день на ногах.',
   how:['Встаньте боком или лицом к стене, держитесь рукой.','Поднимитесь на носки как можно выше.','Медленно опуститесь на пятки.'],
@@ -139,7 +149,7 @@ var EX = [
   levels:['Упор о стену — 15 секунд','Упор о стол — 20 секунд','Упор о стол — 30 секунд','Упор о спинку дивана — 30 секунд'],
   holdSec:[15,20,30,30]}
 ];
-var DEFLEVEL = {squat:1,pushup:0,wallrow:0,bridge:0,arms:0,calf:0,plank:1};
+var DEFLEVEL = {squat:1,pushup:0,wallrow:0,bandrow:0,bridge:0,arms:0,bandfly:0,calf:0,plank:1};
 
 var POSES = {
  squat:{per:4.2, prop:'chair', hl:['thigh','shin'],
@@ -162,7 +172,15 @@ var POSES = {
   B:{h:[110,36],s:[110,56],e:[132,72],a:[158,76],p:[108,104],k:[108,138],f:[110,168],t:[122,183]}},
  plank:{per:3, prop:'table', hl:['torso'],
   A:{h:[150,74],s:[134,84],e:[140,96],a:[146,106],p:[89,130],k:[65,154],f:[40,180],t:[52,183]},
-  B:{h:[150,73],s:[134,83],e:[140,96],a:[146,106],p:[89,128],k:[65,154],f:[40,180],t:[52,183]}}
+  B:{h:[150,73],s:[134,83],e:[140,96],a:[146,106],p:[89,128],k:[65,154],f:[40,180],t:[52,183]}},
+ bandrow:{per:4, prop:'chair', hl:['upper','fore'],
+  A:{h:[92,44],s:[92,78],e:[124,92],a:[158,96],p:[92,126],k:[140,130],f:[152,180],t:[166,183]},
+  B:{h:[92,44],s:[92,78],e:[120,104],a:[88,112],p:[92,126],k:[140,130],f:[152,180],t:[166,183]},
+  band:['f','a']},
+ bandfly:{per:4, prop:'none', hl:['upperL','upperR'], bandFront:true,
+  A:{h:[100,42],s:[100,76],sL:[82,76],sR:[118,76],eL:[84,98],eR:[116,98],aL:[94,92],aR:[106,92],p:[100,134],kL:[88,158],kR:[112,158],fL:[86,182],fR:[114,182],tL:[76,183],tR:[124,183]},
+  B:{h:[100,42],s:[100,76],sL:[82,76],sR:[118,76],eL:[72,100],eR:[128,100],aL:[58,94],aR:[142,94],p:[100,134],kL:[88,158],kR:[112,158],fL:[86,182],fR:[114,182],tL:[76,183],tR:[124,183]},
+  band:['aL','aR']}
 };
 
 /* ---------- заминка ---------- */
@@ -250,12 +268,19 @@ function propSVG(p){
   }
 }
 var SEG = [['neck','s','h',10],['torso','s','p',17],['thigh','p','k',13],['shin','k','f',11],['foot','f','t',8],['upper','s','e',10],['fore','e','a',9]];
+var FRONT_SEG = [['neck','s','h',10],['torso','s','p',17],['shoulders','sL','sR',13],['thighL','p','kL',13],['shinL','kL','fL',12],['footL','fL','tL',8],['thighR','p','kR',13],['shinR','kR','fR',12],['footR','fR','tR',8],['upperL','sL','eL',10],['foreL','eL','aL',9],['upperR','sR','eR',10],['foreR','eR','aR',9]];
+POSES.bandfly.segs = FRONT_SEG;
 function figSVG(id, cls){
   var P=POSES[id], out='<svg class="fig '+(cls||'')+'" data-ex="'+id+'" viewBox="0 0 200 200" aria-hidden="true">';
   out+='<line x1="8" y1="184" x2="192" y2="184" stroke="#cfc4b2" stroke-width="3"/>'+propSVG(P.prop);
+  var segs = P.segs || SEG;
+  function bandLine(){ return '<line data-s="band" stroke="#2f6f6a" stroke-width="5" stroke-linecap="round"/>'; }
   out+='<g stroke-linecap="round" fill="none">';
-  SEG.forEach(function(sg){ var col = P.hl.indexOf(sg[0])>=0 ? '#c4553b' : '#23262b'; out+='<line data-s="'+sg[0]+'" stroke="'+col+'" stroke-width="'+sg[3]+'"/>'; });
-  out+='</g><circle data-s="head" r="12" fill="#23262b"/></svg>';
+  if (P.band && !P.bandFront) out+=bandLine();
+  segs.forEach(function(sg){ var col = P.hl.indexOf(sg[0])>=0 ? '#c4553b' : '#23262b'; out+='<line data-s="'+sg[0]+'" stroke="'+col+'" stroke-width="'+sg[3]+'"/>'; });
+  out+='</g>';
+  if (P.band && P.bandFront) out+=bandLine();
+  out+='<circle data-s="head" r="12" fill="#23262b"/></svg>';
   return out;
 }
 var reduce = false; try{ reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -264,7 +289,9 @@ function drawFig(svg, ts){
   if(!svg._els){ svg._els={}; svg.querySelectorAll('[data-s]').forEach(function(el){svg._els[el.getAttribute('data-s')]=el;}); }
   var t = reduce ? 1 : 0.5-0.5*Math.cos(2*Math.PI*((ts/1000)%P.per)/P.per);
   var pt={}; for(var k in P.A){ pt[k]=[P.A[k][0]+(P.B[k][0]-P.A[k][0])*t, P.A[k][1]+(P.B[k][1]-P.A[k][1])*t]; }
-  SEG.forEach(function(sg){ var el=svg._els[sg[0]]; el.setAttribute('x1',pt[sg[1]][0]); el.setAttribute('y1',pt[sg[1]][1]); el.setAttribute('x2',pt[sg[2]][0]); el.setAttribute('y2',pt[sg[2]][1]); });
+  var segs = P.segs || SEG;
+  segs.forEach(function(sg){ var el=svg._els[sg[0]]; if(!el) return; el.setAttribute('x1',pt[sg[1]][0]); el.setAttribute('y1',pt[sg[1]][1]); el.setAttribute('x2',pt[sg[2]][0]); el.setAttribute('y2',pt[sg[2]][1]); });
+  if (P.band && svg._els.band){ var b=svg._els.band; b.setAttribute('x1',pt[P.band[0]][0]); b.setAttribute('y1',pt[P.band[0]][1]); b.setAttribute('x2',pt[P.band[1]][0]); b.setAttribute('y2',pt[P.band[1]][1]); }
   var hd=svg._els.head; hd.setAttribute('cx',pt.h[0]); hd.setAttribute('cy',pt.h[1]);
 }
 function loop(ts){ document.querySelectorAll('svg.fig').forEach(function(s){drawFig(s,ts);}); requestAnimationFrame(loop); }
@@ -336,7 +363,7 @@ function homeHTML(){
   h+='<button class="btn" data-act="start">'+(canTrain?'Начать тренировку':'Всё равно начать')+'</button>';
   h+='<button class="btn sec" data-act="walk">Отметить прогулку</button></div>';
   if (hint) h+='<div class="note ok"><b>Пора усложнить.</b> Две тренировки подряд дались легко — во вкладке «Упражнения» выберите следующий уровень там, где было проще всего.</div>';
-  h+='<div class="card"><h3>Программа · ~30 минут</h3><div class="ex-list">';
+  h+='<div class="card"><h3>Программа · ~35 минут</h3><div class="ex-list">';
   EX.forEach(function(ex){ h+='<div class="item">'+figSVG(ex.id,'figsm')+'<div class="grow"><b>'+ex.name+'</b><div class="mute">'+setsFor(ex)+' × '+(ex.kind==='hold'?(ex.holdSec[lvl(ex.id)]+' сек'):ex.target)+'</div></div></div>'; });
   h+='</div><p class="mute">3 раза в неделю, не два дня подряд: например пн, ср, пт.</p></div>';
     return h;
@@ -418,7 +445,7 @@ function libHTML(){
     ex.levels.forEach(function(lv,i){ h+='<label class="lv '+(i===L?'on':'')+'"><input type="radio" name="lv-'+ex.id+'" data-lvl="'+ex.id+'" value="'+i+'" '+(i===L?'checked':'')+'><span>'+(i+1)+'. '+esc(lv)+'</span></label>'; });
     h+='</div>';
   });
-  h+='<div class="note info">Когда купите эспандер-ленты, добавим тягу ленты к поясу и разведение ленты перед грудью.</div>';
+  h+='<div class="note info">Ленты уже в программе: тяга к поясу и разведение перед грудью. Слабое натяжение — укоротите ленту или возьмите вторую.</div>';
   return h;
 }
 
